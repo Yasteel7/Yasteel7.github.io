@@ -1,249 +1,103 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <title>Text-Based RPG</title>
-  <style>
-    body {
-      background-color: #121212;
-      color: #f0f0f0;
-      font-family: 'Courier New', Courier, monospace;
-      padding: 20px;
-    }
-    button {
-      margin: 5px;
-      padding: 10px;
-      background-color: #333;
-      color: white;
-      border: none;
-      cursor: pointer;
-    }
-    button:hover {
-      background-color: #555;
-    }
-    #log {
-      white-space: pre-wrap;
-      margin-top: 20px;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ashfall: The Last Oath</title>
+<style>
+:root{--bg:#120f0b;--panel:#1d1812;--line:#4a3b25;--gold:#d9b25f;--text:#eadfc8;--red:#c0503c;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 50% 0,#2a2014,var(--bg) 60%);color:var(--text);font:1.05rem/1.6 Georgia,"Times New Roman",serif;min-height:100vh}
+main{max-width:760px;margin:auto;padding:1.5rem 1.25rem 3rem}
+h1{color:var(--gold);font-size:2rem;margin:.2rem 0;letter-spacing:.04em}
+.sub{color:#a89877;margin:0 0 1rem}
+a{color:var(--gold)}
+#stats{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:.7rem 1rem;font-family:ui-monospace,Consolas,monospace;font-size:.9rem;white-space:pre-wrap}
+#log{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:1rem;margin:1rem 0;min-height:11rem;max-height:46vh;overflow-y:auto;white-space:pre-wrap}
+#menu{display:flex;flex-wrap:wrap;gap:.5rem}
+button{font:inherit;background:#2b2217;color:var(--text);border:1px solid var(--line);padding:.6rem 1rem;border-radius:6px;cursor:pointer}
+button:hover{background:#3d2f1c;border-color:var(--gold)}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.top{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:.5rem}
+.small{font-size:.9rem;padding:.3rem .7rem}
+</style>
 </head>
 <body>
-  <h1>Text RPG Adventure</h1>
-  <div id="stats"></div>
-  <div id="menu">
-    <button onclick="goTown()">🏠 Town</button>
-    <button onclick="fight()">⚔️ Fight</button>
-    <button onclick="openShop()">🛒 Shop</button>
-    <button onclick="viewQuests()">📜 Quests</button>
-    <button onclick="openInventory()">🎒 Inventory</button>
-    <button onclick="goTavern()">🍻 Tavern</button>
-  </div>
-  <div id="log"></div>
-
-  <script>
-    const player = {
-      name: "Hero",
-      maxHp: 100,
-      hp: 100,
-      baseAttack: 10,
-      attack: 10,
-      gold: 50,
-      inventory: [
-        { name: "Health Potion", type: "consumable", effect: 30 },
-        { name: "Wooden Sword", type: "weapon", attack: 5 },
-        { name: "Leather Armor", type: "armor", hp: 10 }
-      ],
-      equipped: {
-        weapon: null,
-        armor: null
-      }
-    };
-
-    function updateStats() {
-      document.getElementById("stats").innerText =
-        `${player.name} - HP: ${player.hp}/${player.maxHp} - ATK: ${player.attack} - Gold: ${player.gold}`;
-    }
-
-    function log(message) {
-      document.getElementById("log").innerText = message;
-    }
-
-    function goTown() {
-      log("You are in the town.");
-      updateStats();
-      document.getElementById("menu").innerHTML = `
-        <button onclick="goTown()">🏠 Town</button>
-        <button onclick="fight()">⚔️ Fight</button>
-        <button onclick="openShop()">🛒 Shop</button>
-        <button onclick="viewQuests()">📜 Quests</button>
-        <button onclick="openInventory()">🎒 Inventory</button>
-        <button onclick="goTavern()">🍻 Tavern</button>
-      `;
-    }
-
-    function fight() {
-      const monster = { name: "Goblin", hp: 30, attack: 8 };
-      log(`You encountered a ${monster.name}!\nClick 'Fight' again to attack.`);
-      
-      document.getElementById("menu").innerHTML = `
-        <button onclick="attack('${monster.name}', ${monster.hp}, ${monster.attack})">⚔️ Attack</button>
-        <button onclick="goTown()">🏃 Flee</button>
-      `;
-    }
-
-    function attack(name, hp, attackPower) {
-      const monster = { name, hp, attack: attackPower };
-
-      monster.hp -= player.attack;
-      player.hp -= monster.attack;
-
-      if (monster.hp <= 0) {
-        player.gold += 20;
-        log(`You defeated the ${monster.name}!\nGold earned: 20`);
-        document.getElementById("menu").innerHTML = `
-          <button onclick="goTown()">🏠 Return to Town</button>
-        `;
-      } else if (player.hp <= 0) {
-        log("You have been defeated...");
-        document.getElementById("menu").innerHTML = `
-          <button onclick="goTown()">🔁 Retry</button>
-        `;
-      } else {
-        log(`You hit the ${monster.name}!\nIt has ${monster.hp} HP left.\nThe ${monster.name} hits you!\nYou have ${player.hp} HP.`);
-        document.getElementById("menu").innerHTML = `
-          <button onclick="attack('${monster.name}', ${monster.hp}, ${monster.attack})">⚔️ Attack</button>
-          <button onclick="goTown()">🏃 Flee</button>
-        `;
-      }
-
-      updateStats();
-    }
-
-    function openShop() {
-      const shopItems = [
-        { name: "Iron Sword", type: "weapon", attack: 10, cost: 40 },
-        { name: "Iron Armor", type: "armor", hp: 20, cost: 50 },
-        { name: "Health Potion", type: "consumable", effect: 30, cost: 10 }
-      ];
-      window.shopItems = shopItems;
-
-      let shopHtml = "<h3>Shop</h3>";
-      shopItems.forEach((item, i) => {
-        shopHtml += `
-          <div>
-            ${item.name} - ${item.cost} Gold 
-            <button onclick="buyItem(${i})">Buy</button>
-          </div>`;
-      });
-      shopHtml += `<br><button onclick="goTown()">Return to Town</button>`;
-      document.getElementById("log").innerHTML = shopHtml;
-    }
-
-    function buyItem(index) {
-      const item = window.shopItems[index];
-      if (player.gold >= item.cost) {
-        player.gold -= item.cost;
-        player.inventory.push(item);
-        log(`You bought ${item.name}.`);
-        updateStats();
-      } else {
-        log("Not enough gold.");
-      }
-    }
-
-    function viewQuests() {
-      log("Quests coming soon!");
-    }
-
-    function openInventory() {
-      let invHtml = "<h3>Inventory</h3>";
-      player.inventory.forEach((item, i) => {
-        if (item.type === "consumable") {
-          invHtml += `
-            <div>${item.name} (${item.type}) 
-            <button onclick="useItem(${i})">Use</button></div>`;
-        } else {
-          invHtml += `
-            <div>${item.name} (${item.type}) 
-            <button onclick="equipItem(${i})">Equip</button></div>`;
-        }
-      });
-      invHtml += `<br><button onclick="goTown()">Return to Town</button>`;
-      document.getElementById("log").innerHTML = invHtml;
-    }
-
-    function useItem(index) {
-      const item = player.inventory[index];
-      if (item.type === "consumable") {
-        player.hp = Math.min(player.maxHp, player.hp + item.effect);
-        player.inventory.splice(index, 1);
-        log(`Used ${item.name}. Healed for ${item.effect} HP.`);
-        updateStats();
-      } else {
-        log("This item is not usable.");
-      }
-    }
-
-    function equipItem(index) {
-      const item = player.inventory[index];
-      if (item.type === "weapon") {
-        if (player.equipped.weapon) {
-          player.attack -= player.equipped.weapon.attack;
-        }
-        player.equipped.weapon = item;
-        player.attack = player.baseAttack + item.attack;
-        log(`Equipped ${item.name}.`);
-      } else if (item.type === "armor") {
-        if (player.equipped.armor) {
-          player.maxHp -= player.equipped.armor.hp;
-        }
-        player.equipped.armor = item;
-        player.maxHp += item.hp;
-        if (player.hp > player.maxHp) player.hp = player.maxHp;
-        log(`Equipped ${item.name}.`);
-      } else {
-        log("You can't equip that.");
-      }
-      updateStats();
-    }
-
-    function goTavern() {
-      // Show Tavern options
-      const healCost = 20;
-      if (player.hp < player.maxHp) {
-        document.getElementById("log").innerHTML = `
-          <h3>Welcome to the Tavern</h3>
-          <p>Do you want to heal for ${healCost} gold?</p>
-          <button onclick="healAtTavern()">Heal</button>
-          <button onclick="goTown()">Leave Tavern</button>
-        `;
-      } else {
-        document.getElementById("log").innerHTML = `
-          <h3>Welcome to the Tavern</h3>
-          <p>You are already at full health!</p>
-          <button onclick="goTown()">Leave Tavern</button>
-        `;
-      }
-    }
-
-    function healAtTavern() {
-      const healCost = 20;
-      if (player.gold >= healCost) {
-        player.hp = player.maxHp;
-        player.gold -= healCost;
-        log(`You have been healed at the tavern! Cost: ${healCost} Gold.`);
-        updateStats();
-        document.getElementById("menu").innerHTML = `
-          <button onclick="goTown()">🏠 Return to Town</button>
-        `;
-      } else {
-        log("You don't have enough gold to heal.");
-        updateStats();
-      }
-    }
-
-    // Initial load
-    goTown();
-  </script>
+<main>
+<div class="top"><h1>Ashfall: The Last Oath</h1><span><a href="index.html">&larr; Portfolio</a></span></div>
+<p class="sub">Five chapters stand between a road-weary wanderer and the black wyrm Ankarax.</p>
+<div id="stats" aria-live="off"></div>
+<div id="log" role="log" aria-live="polite"></div>
+<div id="menu"></div>
+<p><button class="small" onclick="newGame()">New game</button></p>
+</main>
+<script>
+const $=id=>document.getElementById(id), R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const KEY='ashfall-save-v1';
+const SHOP=[
+ {n:'Ironwood Blade',t:'w',v:6,cost:45},{n:'Starsilver Sword',t:'w',v:12,cost:130},
+ {n:'Hardleather Coat',t:'a',v:2,cost:40},{n:'Ringed Mail',t:'a',v:4,cost:90},{n:'Dragonbone Plate',t:'a',v:7,cost:170}];
+const CH=[
+ {t:'The Hollowmere Road',foe:{n:'Road Raider Captain',hp:45,atk:9,gold:35,xp:35},
+  intro:'Smoke rises over the farms of Hollowmere. A raider band has blocked the road to the capital.'},
+ {t:'The Thornwood',foe:{n:'Pale Dire Wolf Alpha',hp:60,atk:12,gold:45,xp:45},
+  intro:'The old wood has gone quiet. Something large paces between the trees, and it is hunting.'},
+ {t:'Ironhold Pass',foe:{n:'Stone Troll',hp:90,atk:15,gold:70,xp:60},
+  intro:'The dwarf-hold of Ironhold is sealed from within. A troll squats in the only way through the mountain.'},
+ {t:'The Hollow Barrows',foe:{n:'Barrow Wraith Lord',hp:110,atk:17,gold:100,xp:80},
+  intro:'The barrow-king stirs, and his cold hand holds the key to the pass beyond. Take it from him.'},
+ {t:'Mount Cinderfall',foe:{n:'Ankarax the Black',hp:240,atk:18,gold:0,xp:0,boss:1},
+  intro:'The summit is a crater of ash. Ankarax, last of the black wyrms from the Age of Fire, unfolds its wings.'}];
+const HUNT=[{n:'Cave Skulker',hp:28,atk:7,gold:14,xp:14},{n:'Dire Wolf',hp:40,atk:10,gold:20,xp:20},{n:'Hollow Wraith',hp:55,atk:13,gold:30,xp:28}];
+let P,E,guard=false,turn=0;
+const fresh=()=>({lvl:1,hp:100,xp:0,gold:40,ch:0,pots:2,gear:[{n:'Rusted Shortsword',t:'w',v:2}],w:'Rusted Shortsword',a:null,done:0});
+const eq=n=>P.gear.find(g=>g.n===n)?.v||0;
+const maxHp=()=>90+10*P.lvl, atk=()=>8+2*P.lvl+eq(P.w), dfn=()=>eq(P.a);
+const say=(t,keep)=>{const l=$('log');l.textContent=keep?l.textContent+'\n\n'+t:t;l.scrollTop=l.scrollHeight;stats()};
+function menu(items){const m=$('menu');m.replaceChildren();items.forEach(([t,f])=>{const b=document.createElement('button');b.textContent=t;b.onclick=f;m.append(b)})}
+function stats(){if(!P)return;save();$('stats').textContent=
+`Lv ${P.lvl}  HP ${P.hp}/${maxHp()}  ATK ${atk()}  DEF ${dfn()}  Gold ${P.gold}  Potions ${P.pots}  XP ${P.xp}/${P.lvl*40}`+
+(E&&E.hp>0&&$('menu').dataset.fight?`\n${E.n}: ${E.hp}/${E.max} HP`:'')}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}}
+function newGame(){if(P&&!confirm('Start over?'))return;P=fresh();town('You shoulder your pack. The road is long, and so is the list of people owed an answer.')}
+function town(msg){$('menu').dataset.fight='';E=null;
+ say((msg?msg+'\n\n':'')+'You stand in Hollowmere, the last safe village before the wild lands.');
+ const c=P.ch<CH.length?CH[P.ch]:null;
+ menu([[c?`Quest: ${c.t}`:'Quest',()=>c?fight({...c.foe,q:1},c.intro):0],['Hunt',hunt],['Shop',shop],['The Gilded Stag (rest, 20g)',rest],['Pack',pack],['Quest log',log]])}
+function hunt(){const h=HUNT[Math.min(R(0,Math.min(2,P.ch)),2)];fight({...h},`A ${h.n} lunges from the dark.`)}
+function fight(f,intro){E={...f,max:f.hp};turn=0;guard=false;
+ say(intro+(E.boss?'\n\nThere is no running from this one.':''));combat()}
+function combat(){$('menu').dataset.fight=1;stats();
+ menu([['Strike',()=>round('a')],['Guard',()=>round('g')],[`Potion (${P.pots})`,()=>round('p')],['Flee',()=>E.boss?say('Ankarax\'s shadow covers every exit.',1):town('You slip away, breathing hard.')]])}
+function round(a){let m='';
+ if(a==='a'){let d=atk()+R(0,5),c=Math.random()<.1;if(c)d*=2;E.hp-=d;m=`You strike ${E.n} for ${d}${c?', a crushing blow!':'.'}`}
+ else if(a==='g'){guard=true;m='You plant your feet and raise your shield.'}
+ else{if(!P.pots)return say('You have no potions left.',1);P.pots--;P.hp=Math.min(maxHp(),P.hp+45);m='You drink a potion and recover 45 HP.'}
+ if(E.hp<=0)return win(m);
+ turn++;let d;
+ if(E.boss&&turn%3===0){d=36;m+='\nAnkarax unleashes a torrent of black fire!'}
+ else{d=Math.max(1,E.atk+R(-2,3)-dfn());m+=`\n${E.n} hits you for ${guard?Math.ceil(d/2):d}.`}
+ if(guard)d=Math.ceil(d/2);guard=false;P.hp-=d;
+ if(P.hp<=0)return lose();
+ if(E.boss&&(turn+1)%3===0)m+='\nThe wyrm\'s throat glows white-hot. Guard now!';
+ say(m,1);combat()}
+function win(m){
+ if(E.boss){$('menu').dataset.fight='';say(m+'\n\nAnkarax crashes into the crater and the fires go dark. Across the realm the beacons are lit one by one.\n\nYOU HAVE WON. The oath is kept, and the road home is yours.');
+  stats();return menu([['Play again',()=>{P=fresh();town()}]])}
+ P.gold+=E.gold;P.xp+=E.xp;let t=`${m}\n\n${E.n} falls. +${E.gold} gold, +${E.xp} XP.`;
+ while(P.xp>=P.lvl*40){P.xp-=P.lvl*40;P.lvl++;P.hp=maxHp();t+=`\nYou reach level ${P.lvl}. Fully healed.`}
+ if(E.q){P.ch++;t+=`\n\nChapter complete: ${CH[P.ch-1].t}.`}
+ town(t)}
+function lose(){P.hp=maxHp();const l=Math.floor(P.gold/2);P.gold-=l;town(`You fall. Travellers carry you back to Hollowmere and take ${l} gold for their trouble. You wake healed, but the quest still stands.`)}
+function rest(){if(P.gold<20)return say('You can\'t afford a bed tonight.',1);P.gold-=20;P.hp=maxHp();town('You sleep by the fire at the Gilded Stag and wake restored.')}
+function shop(){say('The smith eyes your gear.\n'+SHOP.map(i=>`${i.n}  (${i.t==='w'?'ATK +':'DEF +'}${i.v})  ${i.cost}g${P.gear.some(g=>g.n===i.n)?'  [owned]':''}`).join('\n')+'\nHealing Potion  15g');
+ menu([...SHOP.filter(i=>!P.gear.some(g=>g.n===i.n)).map(i=>[`Buy ${i.n}`,()=>buy(i)]),['Buy Potion',()=>buy({n:'Potion',cost:15})],['Back',()=>town()]])}
+function buy(i){if(P.gold<i.cost)return say('Not enough gold.',1);P.gold-=i.cost;i.n==='Potion'?P.pots++:P.gear.push({...i});shop();say(`Bought ${i.n}.`,1)}
+function pack(){say(`Weapon: ${P.w||'none'}\nArmour: ${P.a||'none'}\nPotions: ${P.pots}`);
+ menu([...P.gear.map(g=>[`Equip ${g.n}`,()=>{g.t==='w'?P.w=g.n:P.a=g.n;P.hp=Math.min(P.hp,maxHp());pack();say(`Equipped ${g.n}.`,1)}]),['Back',()=>town()]])}
+function log(){say('Quest log\n\n'+CH.map((c,i)=>`${i<P.ch?'[done]':i===P.ch?'[next]':'[    ]'} ${c.t}`).join('\n')+'\n\nSlay Ankarax the Black.');menu([['Back',()=>town()]])}
+try{P=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+P?town('Welcome back, wanderer.'):newGame();
+</script>
 </body>
 </html>

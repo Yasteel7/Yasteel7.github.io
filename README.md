@@ -1,6 +1,17 @@
-# Yasteel7 Portfolio Website
+# Yasteel Sewnarain: Portfolio
 
-Welcome to my personal portfolio website! I'm a passionate and curious learner exploring the world of software development, creative projects, and technology. This site showcases my projects, skills, and learning journey. Feel free to explore, check out my GitHub repositories, or connect with me!
+Source for [yasteel7.github.io](https://yasteel7.github.io). It is a static site: plain HTML, CSS and a little JavaScript, no build step.
 
-🌐 Live site: https://Yasteel7.github.io
-📬 Contact: yasteel007sewnarain@gmail.com
+## Contents
+
+- `index.html`: the portfolio
+- `game.html`: *Ashfall: The Last Oath*, a text RPG written in vanilla JavaScript
+- `assets/`: profile photo and CV (PDF)
+
+## Run locally
+
+Open `index.html` in a browser.
+
+## Contact
+
+yasteel007sewnarain@gmail.com · [github.com/Yasteel7](https://github.com/Yasteel7)
