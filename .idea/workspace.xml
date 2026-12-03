@@ -5,8 +5,8 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="8ae1c7bd-638b-4531-b76b-e0e4aa1e65c8" name="Changes" comment="Updated look">
-      <change beforePath="$PROJECT_DIR$/.idea/Yasteel7.github.io.iml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/Yasteel7.github.io.iml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/index.html" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -48,6 +48,7 @@
   "keyToString": {
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.git.unshallow": "true",
+    "SHARE_PROJECT_CONFIGURATION_FILES": "true",
     "git-widget-placeholder": "main",
     "kotlin-language-version-configured": "true",
     "last_opened_file_path": "C:/Users/User/Desktop/Coding/Yasteel7.github.io"
@@ -55,6 +56,7 @@
 }]]></component>
   <component name="RecentsManager">
     <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\Users\User\Desktop\Coding\Yasteel7.github.io\assets" />
       <recent name="C:\Users\User\Desktop\Coding\Yasteel7.github.io" />
       <recent name="C:\Users\User\Desktop\Coding\Yasteel7.github.io\.idea" />
     </key>
